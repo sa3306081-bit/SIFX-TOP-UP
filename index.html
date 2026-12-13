@@ -51,23 +51,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        button,
-        [role="button"],
-        select,
-        input,
-        a {
-            pointer-events: auto;
-            touch-action: manipulation;
-        }
-
-        button:focus-visible,
-        [role="button"]:focus-visible,
-        select:focus-visible,
-        input:focus-visible {
-            outline: 2px solid #22d3ee;
-            outline-offset: 2px;
-        }
-
         .obsidian-bg {
             background-color: #000000;
             background-image:
@@ -99,13 +82,6 @@
             background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
             color: #ffffff;
             box-shadow: 0 4px 18px rgba(168, 85, 247, 0.28);
-        }
-
-        .pkg-option-chip.is-selected {
-            background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(16, 185, 129, 0.22));
-            border-color: #22d3ee;
-            color: #ffffff;
-            box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35);
         }
 
         .pkg-card-item {
@@ -144,7 +120,6 @@
             filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.55));
         }
 
-        /* 3D Order Success Verified Badge & Card Animations */
         .success-3d-stage {
             perspective: 900px;
         }
@@ -240,19 +215,18 @@
             100% { stroke-dashoffset: 0; }
         }
 
-        /* Edge-to-Edge RGB Lighting */
         #rgb-edge-lighting {
             position: fixed;
             inset: 0;
-            pointer-events: none !important;
-            z-index: 20;
+            pointer-events: none;
+            z-index: 35;
             contain: strict;
             transform: translateZ(0);
         }
 
         .rgb-edge-bar {
             position: fixed;
-            pointer-events: none !important;
+            pointer-events: none;
             transform: translateZ(0);
             will-change: transform, opacity;
             backface-visibility: hidden;
@@ -454,17 +428,16 @@
                     <span id="bd-header-clock" class="hidden lg:inline font-display text-[11px] text-amber-300 whitespace-nowrap shrink-0">--:--:--</span>
                 </span>
 
-                <!-- Partner Panel Button -->
+                <!-- Partner Panel Button (Header Only) -->
                 <button
                     type="button"
                     id="header-partner-btn"
                     data-action="open-partner-panel"
-                    title="পার্টনার প্যানেল (PIN: 552211)"
-                    aria-label="পার্টনার প্যানেল খুলুন"
-                    class="bg-[#050507] hover:bg-cyan-950/60 border border-cyan-400/75 hover:border-cyan-300 text-cyan-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
+                    title="পার্টনার প্যানেল"
+                    class="bg-[#050507] hover:bg-cyan-950/50 border border-cyan-400/65 hover:border-cyan-300 text-cyan-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                    <span class="text-sm leading-none text-amber-300 shrink-0" aria-hidden="true">⭐</span>
-                    <span class="whitespace-nowrap shrink-0">পার্টনার</span>
+                    <span class="text-amber-300 text-xs leading-none">⭐</span>
+                    <span class="whitespace-nowrap shrink-0">পার্টনার প্যানেল</span>
                 </button>
 
                 <!-- Trophy Icon Trigger for PIN 786550 Admin Control Panel -->
@@ -543,20 +516,21 @@
                             যেকোনো প্যাকেজ অপশনে ক্লিক করে প্যাকেজ দেখুন। প্যাকেজ কেনার আগে <strong class="text-violet-300">সাইন আপ বা লগইন</strong> করুন; তারপর <strong class="text-emerald-300">আপনার ফোন নাম্বার (01 দিয়ে শুরু, ১১ সংখ্যা)</strong> ও <strong class="text-amber-300">গেম ইউ আই ডি</strong> দিয়ে নগদ বা উপায়ে অর্ডার সম্পন্ন করলে <strong class="text-cyan-300">3D ভেরিফাই অ্যানিমেশন</strong> দেখাবে। সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong>।
                         </p>
 
+                        <!-- Quick Actions -->
                         <div class="flex flex-wrap items-center gap-2.5 pt-1">
                             <button
                                 type="button"
                                 data-action="scroll-catalog"
-                                class="neon-btn-emerald hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer"
+                                class="neon-btn-emerald hover:brightness-110 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all cursor-pointer"
                             >
-                                <i data-lucide="package" class="w-4 h-4"></i>
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                                 <span>প্যাকেজ দেখুন</span>
                             </button>
 
                             <button
                                 type="button"
                                 data-action="open-spin"
-                                class="neon-btn-amber hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer"
+                                class="neon-btn-amber hover:brightness-110 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all cursor-pointer"
                             >
                                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                                 <span>২৪-ঘণ্টা লাকি স্পিন (৳১ / ৳২ ছাড়)</span>
@@ -565,124 +539,99 @@
                             <button
                                 type="button"
                                 data-action="open-order-status"
-                                class="bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-400/50 px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all cursor-pointer"
+                                class="neon-btn-violet hover:brightness-110 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all cursor-pointer"
                             >
-                                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
                                 <span>অর্ডার স্ট্যাটাস দেখুন</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                id="hero-partner-quick-btn"
-                                data-action="open-partner-panel"
-                                class="bg-black hover:bg-cyan-950/60 border border-cyan-400/75 hover:border-cyan-300 text-cyan-200 px-3.5 py-2 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-extrabold transition-all cursor-pointer active:scale-95"
-                            >
-                                <span class="text-sm leading-none text-amber-300" aria-hidden="true">⭐</span>
-                                <span>পার্টনার ড্যাশবোর্ড</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Payment Numbers Card -->
-                    <div class="bg-black border border-cyan-500/35 rounded-2xl p-4 sm:p-5 w-full lg:w-80 shrink-0 space-y-3">
-                        <div class="flex items-center justify-between">
+                    <div class="bg-black border border-cyan-400/35 rounded-2xl p-4 sm:p-5 w-full lg:w-80 shrink-0 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold text-cyan-300">পেমেন্ট নম্বরসমূহ</span>
                             <span id="hero-window-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
-                                ১:০০–৯:৩০ PM BD
+                                OPEN • ১:০০–৯:৩০ PM
                             </span>
                         </div>
 
                         <div id="hero-payment-numbers-active" class="space-y-2.5">
-                            <div class="bg-[#050507] border border-pink-500/40 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                            <div class="bg-[#050507] border border-pink-500/45 rounded-xl p-2.5 flex items-center justify-between gap-2">
                                 <div>
                                     <span class="text-[10px] font-bold text-pink-400 block">নগদ (Nagad Personal)</span>
-                                    <strong id="hero-nagad-number" class="font-display text-sm text-white tracking-wide">01705845560</strong>
+                                    <strong id="hero-nagad-number" class="font-display text-sm text-white tracking-wider">01705845560</strong>
                                 </div>
                                 <button
                                     type="button"
                                     data-action="copy-channel"
                                     data-channel="Nagad"
-                                    class="px-2.5 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 border border-pink-400/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                                    class="px-2.5 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 text-xs font-bold text-pink-200 border border-pink-400/45 cursor-pointer"
                                 >
-                                    <i data-lucide="copy" class="w-3 h-3"></i>
-                                    <span>কপি</span>
+                                    কপি
                                 </button>
                             </div>
 
-                            <div class="bg-[#050507] border border-amber-500/40 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                            <div class="bg-[#050507] border border-amber-400/45 rounded-xl p-2.5 flex items-center justify-between gap-2">
                                 <div>
                                     <span class="text-[10px] font-bold text-amber-300 block">উপায় (Upay Personal)</span>
-                                    <strong id="hero-upay-number" class="font-display text-sm text-white tracking-wide">01968409111</strong>
+                                    <strong id="hero-upay-number" class="font-display text-sm text-white tracking-wider">01968409111</strong>
                                 </div>
                                 <button
                                     type="button"
                                     data-action="copy-channel"
                                     data-channel="Upay"
-                                    class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                                    class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-xs font-bold text-amber-200 border border-amber-400/45 cursor-pointer"
                                 >
-                                    <i data-lucide="copy" class="w-3 h-3"></i>
-                                    <span>কপি</span>
+                                    কপি
                                 </button>
                             </div>
                         </div>
 
-                        <div id="hero-payment-numbers-closed" class="hidden bg-rose-950/60 border border-rose-500/50 rounded-xl p-3 text-xs text-rose-200 space-y-1">
+                        <div id="hero-payment-numbers-closed" class="hidden p-3 rounded-xl bg-rose-950/60 border border-rose-500/50 text-xs text-rose-200 space-y-1">
                             <p class="font-bold text-rose-300">অর্ডার সময় বন্ধ (১:০০–৯:৩০ PM BD)</p>
-                            <p class="text-[11px] text-rose-200/85">নির্ধারিত সময়ে পেমেন্ট নম্বর ও অর্ডার সিস্টেম সক্রিয় থাকবে।</p>
+                            <p class="text-[11px] text-rose-200/90">বাংলাদেশ সময় দুপুর ১:০০টা থেকে রাত ৯:৩০টা পর্যন্ত অর্ডার গ্রহণ ও পেমেন্ট নম্বর সক্রিয় থাকে।</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Packages Catalog Section (Single Unified Package Option Bar) -->
-            <section id="packages-catalog-section" class="obsidian-panel rounded-3xl p-4 sm:p-6 space-y-4 border border-cyan-400/30">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-800">
+            <!-- Package Catalog Section -->
+            <section id="packages-catalog-section" class="obsidian-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-cyan-500/20">
                     <div>
-                        <h2 id="catalog-heading" class="text-lg sm:text-xl font-extrabold text-white">সব প্যাকেজসমূহ • BG ON • বিজি অন</h2>
-                        <p class="text-xs text-slate-300">পছন্দের প্যাকেজে ক্লিক করে অর্ডার সম্পন্ন করুন</p>
+                        <h2 id="catalog-heading" class="text-lg sm:text-xl font-extrabold text-cyan-300">সব প্যাকেজসমূহ • BG ON • বিজি অন</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong> • প্যাকেজ কিনতে <strong class="text-violet-300">সাইন আপ বা লগইন</strong> আবশ্যক
+                        </p>
                     </div>
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 w-full md:w-auto">
                         <input
                             type="text"
                             id="package-search-input"
-                            placeholder="প্যাকেজ খুঁজুন..."
-                            class="bg-black border border-cyan-500/40 focus:border-cyan-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none w-44 sm:w-56"
+                            placeholder="প্যাকেজ বা পয়েন্ট / সিলভার খুঁজুন..."
+                            class="flex-grow md:w-64 bg-black border border-cyan-500/40 focus:border-cyan-300 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
                         />
                         <button
                             type="button"
                             data-action="reset-catalog"
-                            class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-neutral-700 text-xs font-bold text-slate-200 cursor-pointer"
+                            class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-violet-400/45 text-xs font-bold text-violet-300 cursor-pointer shrink-0"
                         >
                             রিসেট
                         </button>
                     </div>
                 </div>
 
-                <!-- Single Unified Package Option Bar -->
-                <div id="package-options-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <button
-                        type="button"
-                        data-action="select-category"
-                        data-category="ALL"
-                        class="pkg-option-chip is-selected px-4 py-1.5 rounded-xl text-xs font-extrabold bg-black text-cyan-200 border border-cyan-400/50 whitespace-nowrap shrink-0 transition-all cursor-pointer"
-                    >
+                <!-- Single Unified Category Filter Tabs -->
+                <div id="category-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" data-action="select-category" data-category="ALL" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap neon-btn-emerald cursor-pointer">
                         সব
                     </button>
-                    <button
-                        type="button"
-                        data-action="select-category"
-                        data-category="FC Points"
-                        class="pkg-option-chip px-4 py-1.5 rounded-xl text-xs font-extrabold bg-black text-emerald-300 border border-emerald-400/50 whitespace-nowrap shrink-0 transition-all cursor-pointer"
-                    >
+                    <button type="button" data-action="select-category" data-category="FC Points" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-500/40 cursor-pointer">
                         FC Points
                     </button>
-                    <button
-                        type="button"
-                        data-action="select-category"
-                        data-category="Silver Points"
-                        class="pkg-option-chip px-4 py-1.5 rounded-xl text-xs font-extrabold bg-black text-amber-300 border border-amber-400/50 whitespace-nowrap shrink-0 transition-all cursor-pointer"
-                    >
+                    <button type="button" data-action="select-category" data-category="Silver Points" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40 cursor-pointer">
                         Silver Points
                     </button>
                 </div>
@@ -770,29 +719,21 @@
         </div>
 
         <!-- ===================================================================
-             PARTNER PANEL VIEW (MOBILE PHONE PARTNER DASHBOARD)
+             PARTNER PANEL VIEW (PIN: 552211)
              =================================================================== -->
-        <div id="view-partner" class="hidden space-y-5">
-            <section class="obsidian-panel rounded-3xl p-4 sm:p-7 border border-cyan-400/45 space-y-5">
+        <div id="view-partner" class="hidden space-y-6">
+            <section class="obsidian-panel rounded-3xl p-5 sm:p-7 border border-cyan-400/45 space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-neutral-800">
                     <div>
                         <span class="text-xs font-bold px-3 py-1 rounded-full bg-black text-cyan-300 border border-cyan-400/50 inline-flex items-center gap-1.5">
-                            <span class="text-amber-300" aria-hidden="true">⭐</span>
-                            <span>PHONE PARTNER DASHBOARD • SIFX TOP UP</span>
+                            <span class="text-amber-300">⭐</span>
+                            <span>PARTNER CONTROL PANEL • SIFX TOP UP</span>
                         </span>
-                        <h2 id="partner-panel-title" class="text-lg sm:text-2xl font-extrabold text-white mt-2">ফোন পার্টনার ড্যাশবোর্ড ও সম্পূর্ণ বিক্রির ডিটেইলস</h2>
+                        <h2 id="partner-panel-title" class="text-xl sm:text-2xl font-extrabold text-white mt-2">পার্টনার প্যানেল ও বিক্রির ডিটেইলস</h2>
                         <p id="partner-session-meta" class="text-xs text-emerald-300 mt-1">পার্টনার সেশন সক্রিয়</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <button
-                            type="button"
-                            data-action="open-partner-phone-modal"
-                            class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/50 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
-                        >
-                            <i data-lucide="smartphone" class="w-4 h-4 text-amber-300"></i>
-                            <span>ফোন ভিউ পপআপ</span>
-                        </button>
                         <button
                             type="button"
                             data-action="go-store"
@@ -806,169 +747,63 @@
                             class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/45 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                         >
                             <i data-lucide="log-out" class="w-4 h-4"></i>
-                            <span>লগআউট</span>
+                            <span>পার্টনার লগআউট</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Mobile Phone Frame + Complete Sales Breakdown -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                    <!-- Phone Frame Summary Card -->
-                    <div class="lg:col-span-5 bg-black border-2 border-cyan-400/45 rounded-[2rem] p-4 sm:p-5 space-y-4 shadow-2xl">
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 px-1 pb-2 border-b border-neutral-800">
-                            <span class="font-display font-bold text-cyan-300">SIFX MOBILE HUB</span>
-                            <span class="text-emerald-300 font-bold">● LIVE SALES</span>
-                        </div>
+                <!-- Partner Sales & Status Breakdown -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div class="bg-black border border-cyan-500/35 rounded-2xl p-3.5">
+                        <span class="text-[11px] text-slate-400 block">মোট অর্ডার</span>
+                        <strong id="partner-stat-total-orders" class="font-display text-lg text-cyan-300">0</strong>
+                    </div>
+                    <div class="bg-black border border-emerald-500/45 rounded-2xl p-3.5">
+                        <span class="text-[11px] text-emerald-300 block">✅ সম্পন্ন অর্ডার</span>
+                        <strong id="partner-stat-completed-orders" class="font-display text-lg text-emerald-400">0</strong>
+                    </div>
+                    <div class="bg-black border border-amber-500/45 rounded-2xl p-3.5">
+                        <span class="text-[11px] text-amber-300 block">🟢 পেন্ডিং চলছে</span>
+                        <strong id="partner-stat-pending-orders" class="font-display text-lg text-amber-300">0</strong>
+                    </div>
+                    <div class="bg-black border border-rose-500/45 rounded-2xl p-3.5">
+                        <span class="text-[11px] text-rose-300 block">❌ বাতিল হয়েছে</span>
+                        <strong id="partner-stat-cancelled-orders" class="font-display text-lg text-rose-400">0</strong>
+                    </div>
+                    <div class="bg-black border border-violet-500/35 rounded-2xl p-3.5">
+                        <span class="text-[11px] text-slate-400 block">মোট বিক্রি (৳)</span>
+                        <strong id="partner-stat-volume" class="font-display text-lg text-violet-300">৳0</strong>
+                    </div>
+                    <div class="bg-black border border-pink-500/35 rounded-2xl p-3.5">
+                        <span class="text-[11px] text-slate-400 block">কমিশন (<span id="partner-commission-rate-label">5</span>%)</span>
+                        <strong id="partner-stat-commission" class="font-display text-lg text-pink-400">৳0</strong>
+                    </div>
+                </div>
 
-                        <div class="bg-[#050507] border border-emerald-400/35 rounded-2xl p-3.5 flex items-center justify-between">
-                            <div>
-                                <span class="text-[11px] text-slate-400 block">মোট বিক্রি (সম্পন্ন ও ভেরিফাইড)</span>
-                                <strong id="partner-stat-volume" class="font-display text-xl sm:text-2xl text-emerald-400">৳0</strong>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-[11px] text-slate-400 block">কমিশন (<span id="partner-commission-rate-label">5</span>%)</span>
-                                <strong id="partner-stat-commission" class="font-display text-base text-pink-400">৳0</strong>
-                            </div>
-                        </div>
+                <!-- Security Notice: Partner cannot cancel orders or edit dates -->
+                <div class="bg-black border border-amber-400/35 rounded-2xl p-3.5 text-xs text-amber-200 flex items-center gap-2.5">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                    <span>পার্টনার প্যানেল থেকে অর্ডার বাতিল করা বা অর্ডারের তারিখ পরিবর্তন করা লক করা আছে।</span>
+                </div>
 
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-[#050507] border border-cyan-500/35 rounded-2xl p-3">
-                                <span class="text-[11px] text-slate-400 block">মোট অর্ডার</span>
-                                <strong id="partner-stat-total-orders" class="font-display text-lg text-cyan-300">0</strong>
-                            </div>
-                            <div class="bg-[#050507] border border-emerald-500/35 rounded-2xl p-3">
-                                <span class="text-[11px] text-emerald-300 block font-bold">অর্ডার কমপ্লিট</span>
-                                <strong id="partner-stat-completed-orders" class="font-display text-lg text-emerald-400">0</strong>
-                                <span id="partner-stat-completed-amount" class="text-[10px] font-display text-emerald-200/80 block">৳0</span>
-                            </div>
-                            <div class="bg-[#050507] border border-amber-500/35 rounded-2xl p-3">
-                                <span class="text-[11px] text-amber-300 block font-bold">অর্ডার পেন্ডিং</span>
-                                <strong id="partner-stat-pending-orders" class="font-display text-lg text-amber-300">0</strong>
-                                <span id="partner-stat-pending-amount" class="text-[10px] font-display text-amber-200/80 block">৳0</span>
-                            </div>
-                            <div class="bg-[#050507] border border-rose-500/40 rounded-2xl p-3">
-                                <span class="text-[11px] text-rose-300 block font-bold">বাতিল অর্ডার</span>
-                                <strong id="partner-stat-cancelled-orders" class="font-display text-lg text-rose-400">0</strong>
-                                <span id="partner-stat-cancelled-amount" class="text-[10px] font-display text-rose-200/80 block">৳0</span>
-                            </div>
+                <!-- Partner Order Details Tabs & List -->
+                <div class="bg-black border border-neutral-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" data-action="partner-filter-tab" data-tab="ALL" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald cursor-pointer">সব অর্ডার</button>
+                            <button type="button" data-action="partner-filter-tab" data-tab="COMPLETED" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-emerald-300 border border-emerald-500/40 cursor-pointer">✅ কমপ্লিট ডিটেইলস</button>
+                            <button type="button" data-action="partner-filter-tab" data-tab="PENDING" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-amber-300 border border-amber-500/40 cursor-pointer">🟢 পেন্ডিং ডিটেইলস</button>
+                            <button type="button" data-action="partner-filter-tab" data-tab="CANCELLED" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-rose-300 border border-rose-500/40 cursor-pointer">❌ বাতিল ডিটেইলস</button>
                         </div>
-
-                        <!-- Partner Payment & Commission Settings -->
-                        <div class="bg-[#050507] border border-cyan-500/30 rounded-2xl p-3.5 space-y-3">
-                            <h3 class="text-xs font-extrabold text-cyan-300">পার্টনার পেমেন্ট ও কমিশন সেটিংস</h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                <div>
-                                    <label for="partner-pay-method-input" class="block text-[11px] font-bold text-pink-300 mb-1">মাধ্যম</label>
-                                    <select id="partner-pay-method-input" class="w-full bg-black border border-neutral-700 focus:border-pink-400 rounded-xl px-2.5 py-2 text-xs font-bold text-white cursor-pointer">
-                                        <option value="Nagad">নগদ (Nagad)</option>
-                                        <option value="Upay">উপায় (Upay)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="partner-pay-number-input" class="block text-[11px] font-bold text-amber-300 mb-1">নম্বর (01XXXXXXXXX)</label>
-                                    <input type="text" id="partner-pay-number-input" maxlength="11" placeholder="017XXXXXXXX" class="w-full bg-black border border-neutral-700 focus:border-amber-400 rounded-xl px-2.5 py-2 text-xs font-display text-white focus:outline-none" />
-                                </div>
-                                <div>
-                                    <label for="partner-commission-rate-input" class="block text-[11px] font-bold text-emerald-300 mb-1">কমিশন (%)</label>
-                                    <input type="number" id="partner-commission-rate-input" min="0" max="50" step="0.5" class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl px-2.5 py-2 text-xs font-display text-emerald-300 focus:outline-none" />
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                data-action="partner-save-profile"
-                                class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-2 rounded-xl text-xs cursor-pointer"
-                            >
-                                পার্টনার তথ্য সেভ করুন
-                            </button>
-                        </div>
+                        <input
+                            type="text"
+                            id="partner-order-search"
+                            placeholder="Order ID, UID বা TrxID খুঁজুন..."
+                            class="w-full sm:w-64 bg-[#050507] border border-cyan-500/35 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-white font-display focus:outline-none"
+                        />
                     </div>
 
-                    <!-- Partner Order Queue with Completed, Cancelled & Pending Breakdown -->
-                    <div class="lg:col-span-7 bg-black border border-neutral-800 rounded-2xl p-4 sm:p-5 space-y-4">
-                        <div class="flex flex-col gap-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <h3 class="text-base font-bold text-emerald-300">অর্ডার কমপ্লিট, বাতিল ও পেন্ডিং এর ডিটেলস</h3>
-                                    <p class="text-xs text-slate-400">পার্টনার অপশন থেকে অর্ডার বাতিল বা অর্ডার ডেট পরিবর্তন করা যাবে না (লকড)</p>
-                                </div>
-                                <span id="partner-filtered-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#050507] text-cyan-300 border border-cyan-400/40">
-                                    ০টি অর্ডার
-                                </span>
-                            </div>
-
-                            <!-- Quick Filter Tabs for Completed, Cancelled, Pending -->
-                            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                                <button type="button" data-action="partner-filter-tab" data-partner-bucket="ALL" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald cursor-pointer whitespace-nowrap">
-                                    সব অর্ডার
-                                </button>
-                                <button type="button" data-action="partner-filter-tab" data-partner-bucket="COMPLETED" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-emerald-300 border border-emerald-500/40 cursor-pointer whitespace-nowrap">
-                                    অর্ডার কমপ্লিট ডিটেলস
-                                </button>
-                                <button type="button" data-action="partner-filter-tab" data-partner-bucket="CANCELLED" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-rose-300 border border-rose-500/40 cursor-pointer whitespace-nowrap">
-                                    বাতিলের ডিটেলস
-                                </button>
-                                <button type="button" data-action="partner-filter-tab" data-partner-bucket="PENDING" class="partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-amber-300 border border-amber-500/40 cursor-pointer whitespace-nowrap">
-                                    অর্ডার পেন্ডিং ডিটেলস
-                                </button>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <input
-                                    type="text"
-                                    id="partner-order-search"
-                                    placeholder="Order ID, UID বা TrxID..."
-                                    class="bg-[#050507] border border-cyan-500/35 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white font-display focus:outline-none"
-                                />
-                                <div class="flex items-center gap-1.5">
-                                    <select
-                                        id="partner-order-status-filter"
-                                        class="flex-grow bg-[#050507] border border-neutral-700 focus:border-cyan-400 rounded-xl px-2.5 py-2 text-xs font-bold text-white cursor-pointer"
-                                    >
-                                        <option value="ALL">সব স্ট্যাটাস</option>
-                                        <option value="COMPLETED">অর্ডার কমপ্লিট (সম্পন্ন / ভেরিফাইড)</option>
-                                        <option value="CANCELLED">বাতিল অর্ডার</option>
-                                        <option value="PENDING">অর্ডার পেন্ডিং</option>
-                                    </select>
-                                    <button
-                                        type="button"
-                                        data-action="partner-reset-filters"
-                                        class="px-2.5 py-2 rounded-xl bg-[#050507] hover:bg-neutral-900 border border-neutral-700 text-xs font-bold text-slate-200 cursor-pointer shrink-0"
-                                    >
-                                        রিসেট
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="partner-orders-list" class="space-y-3"></div>
-
-                        <!-- Dedicated Breakdown Cards: Completed, Cancelled, Pending Details -->
-                        <div id="partner-breakdown-details-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-neutral-800">
-                            <div class="bg-[#050507] border border-emerald-500/35 rounded-2xl p-3.5 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="text-xs font-extrabold text-emerald-300">অর্ডার কমপ্লিট ডিটেলস</h4>
-                                    <span id="partner-detail-completed-badge" class="text-[11px] font-display font-bold text-emerald-400">0 • ৳0</span>
-                                </div>
-                                <div id="partner-detail-completed-list" class="space-y-2 max-h-56 overflow-y-auto pr-0.5 text-xs"></div>
-                            </div>
-
-                            <div class="bg-[#050507] border border-rose-500/35 rounded-2xl p-3.5 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="text-xs font-extrabold text-rose-300">বাতিলের ডিটেলস</h4>
-                                    <span id="partner-detail-cancelled-badge" class="text-[11px] font-display font-bold text-rose-400">0 • ৳0</span>
-                                </div>
-                                <div id="partner-detail-cancelled-list" class="space-y-2 max-h-56 overflow-y-auto pr-0.5 text-xs"></div>
-                            </div>
-
-                            <div class="bg-[#050507] border border-amber-500/35 rounded-2xl p-3.5 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="text-xs font-extrabold text-amber-300">অর্ডার পেন্ডিং ডিটেলস</h4>
-                                    <span id="partner-detail-pending-badge" class="text-[11px] font-display font-bold text-amber-300">0 • ৳0</span>
-                                </div>
-                                <div id="partner-detail-pending-list" class="space-y-2 max-h-56 overflow-y-auto pr-0.5 text-xs"></div>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="partner-orders-list" class="space-y-3"></div>
                 </div>
             </section>
         </div>
@@ -1058,7 +893,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h3 class="text-sm sm:text-base font-bold text-cyan-300">পার্টনার প্যানেল অ্যাক্সেস পিন ও কমিশন কন্ট্রোল</h3>
-                            <p class="text-xs text-slate-400">পার্টনার প্যানেলে লগইনের পিন ও ডিফল্ট কমিশন হার নিয়ন্ত্রণ করুন</p>
+                            <p class="text-xs text-slate-400">পার্টনার প্যানেলে লগইনের পিন (ডিফল্ট: 552211) ও কমিশন হার নিয়ন্ত্রণ করুন</p>
                         </div>
                         <button
                             type="button"
@@ -1194,59 +1029,12 @@
          3. MODALS
          ===================================================================== -->
 
-    <!-- MOBILE PHONE PARTNER DASHBOARD POPUP MODAL -->
-    <div id="partner-phone-modal" data-modal-backdrop="partner-phone-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-4 overflow-y-auto">
-        <div class="obsidian-panel border-2 border-cyan-400/55 rounded-[2rem] max-w-md w-full p-4 sm:p-5 my-auto space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="smartphone" class="w-5 h-5 text-emerald-300"></i>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-extrabold text-cyan-300">ফোন পার্টনার ড্যাশবোর্ড</h3>
-                        <p class="text-[11px] text-slate-400">সম্পন্ন, পেন্ডিং, বাতিল ও মোট বিক্রির হিসাব</p>
-                    </div>
-                </div>
-                <button type="button" data-action="close-modal" data-modal-id="partner-phone-modal" aria-label="বন্ধ করুন" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900 cursor-pointer">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
-                <div class="bg-black border border-emerald-500/40 rounded-2xl p-3">
-                    <span class="text-[11px] text-emerald-300 block font-bold">কয়টা সম্পন্ন হয়েছে</span>
-                    <strong id="phone-modal-stat-completed" class="font-display text-lg text-emerald-400">0</strong>
-                </div>
-                <div class="bg-black border border-amber-500/40 rounded-2xl p-3">
-                    <span class="text-[11px] text-amber-300 block font-bold">কয়টা পেন্ডিং চলতাছে</span>
-                    <strong id="phone-modal-stat-pending" class="font-display text-lg text-amber-300">0</strong>
-                </div>
-                <div class="bg-black border border-rose-500/40 rounded-2xl p-3">
-                    <span class="text-[11px] text-rose-300 block font-bold">কয়টা বাতিল হয়েছে</span>
-                    <strong id="phone-modal-stat-cancelled" class="font-display text-lg text-rose-400">0</strong>
-                </div>
-                <div class="bg-black border border-cyan-500/40 rounded-2xl p-3">
-                    <span class="text-[11px] text-cyan-300 block font-bold">মোট বিক্রি</span>
-                    <strong id="phone-modal-stat-sales" class="font-display text-lg text-cyan-200">৳0</strong>
-                </div>
-            </div>
-
-            <div id="partner-phone-modal-orders" class="max-h-72 overflow-y-auto space-y-2.5 pr-1"></div>
-
-            <button
-                type="button"
-                data-action="partner-open-full-view"
-                class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer"
-            >
-                সম্পূর্ণ পার্টনার ড্যাশবোর্ড খুলুন
-            </button>
-        </div>
-    </div>
-
     <!-- PARTNER LOGIN GATE MODAL -->
     <div id="partner-login-modal" data-modal-backdrop="partner-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
         <div class="obsidian-panel border border-cyan-400/50 rounded-3xl max-w-sm w-full p-5 sm:p-6">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
                 <div class="flex items-center gap-2">
-                    <span class="text-base leading-none text-amber-300" aria-hidden="true">⭐</span>
+                    <span class="text-amber-300 text-base leading-none">⭐</span>
                     <h3 class="text-base font-extrabold text-cyan-300">পার্টনার প্যানেল লগইন</h3>
                 </div>
                 <button type="button" data-action="close-modal" data-modal-id="partner-login-modal" aria-label="বন্ধ করুন" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-neutral-900 cursor-pointer">
@@ -1748,7 +1536,6 @@
          4. APPLICATION LOGIC
          ===================================================================== -->
     <script>
-        // Safe in-memory storage fallback when localStorage is unavailable
         const fallbackStorageMap = {};
 
         function safeStorageGet(key, defaultValue = null) {
@@ -2045,22 +1832,16 @@
         const partnerConfig = {
             pin: String(storedPartnerCfg.pin || DEFAULT_PARTNER_PIN).trim() || DEFAULT_PARTNER_PIN,
             commissionRate: Math.max(0, Math.min(50, Number(storedPartnerCfg.commissionRate) || 5)),
-            partnerName: String(storedPartnerCfg.partnerName || 'SIFX Partner').trim() || 'SIFX Partner',
-            payoutMethod: storedPartnerCfg.payoutMethod === 'Upay' ? 'Upay' : 'Nagad',
-            payoutNumber: String(storedPartnerCfg.payoutNumber || '').trim()
+            partnerName: String(storedPartnerCfg.partnerName || 'SIFX Partner').trim() || 'SIFX Partner'
         };
-        if (!storedPartnerCfg || !storedPartnerCfg.pin) {
-            partnerConfig.pin = DEFAULT_PARTNER_PIN;
-        }
 
-        let selectedCategory = 'ALL';
-        let adminUnlocked = false;
         let partnerUnlocked = safeStorageGet('sifx_partner_unlocked_v1', '0') === '1';
-        let operatingOverride = ['AUTO', 'FORCE_OPEN', 'FORCE_CLOSED'].includes(
-            safeStorageGet('sifx_operating_override_v1', 'AUTO')
-        )
-            ? safeStorageGet('sifx_operating_override_v1', 'AUTO')
-            : 'AUTO';
+        let partnerFilterTab = 'ALL';
+
+        let operatingOverride = safeStorageGet('sifx_operating_override_v1', 'AUTO');
+        if (!['AUTO', 'FORCE_OPEN', 'FORCE_CLOSED'].includes(operatingOverride)) {
+            operatingOverride = 'AUTO';
+        }
 
         function normalizeSpinDiscount(raw) {
             if (!raw || typeof raw !== 'object') return null;
@@ -2103,26 +1884,30 @@
         let activeSpinDiscount = normalizeSpinDiscount(
             safeParseJSON(safeStorageGet('sifx_spin_discount_v1', 'null'), null)
         );
+
         let lastSpinTimestamp = Number(safeStorageGet('sifx_last_spin_ts_v1', '0')) || 0;
+        if (lastSpinTimestamp > Date.now() + 60000) lastSpinTimestamp = 0;
+
+        let selectedCategory = 'ALL';
+        let selectedCheckoutMethod = 'Nagad';
+        let activeCheckoutPackage = null;
+        let pendingCheckoutPackageAfterAuth = null;
+        let lastSubmittedOrderId = '';
+        let adminUnlocked = false;
         let spinInProgress = false;
         let wheelAngleDeg = 0;
         let spinRafId = null;
         let spinSafetyTimer = null;
         let clockIntervalId = null;
-
-        let activeCheckoutPackage = null;
-        let pendingCheckoutPackageAfterAuth = null;
-        let selectedCheckoutMethod = 'Nagad';
-        let lastSubmittedOrderId = '';
         let lastAiSharedText = '';
 
         const SPIN_WHEEL_SLICES = [
-            { label: '৳১ ছাড়', value: 1, fill: '#081820' },
-            { label: '৳২ ছাড়', value: 2, fill: '#1B1128' },
-            { label: '৳১ ছাড়', value: 1, fill: '#0A1E1A' },
-            { label: '৳২ ছাড়', value: 2, fill: '#241418' },
-            { label: '৳১ ছাড়', value: 1, fill: '#0D172A' },
-            { label: '৳২ ছাড়', value: 2, fill: '#1D132B' }
+            { label: '৳১ ছাড়', value: 1, fill: '#06281E' },
+            { label: '৳২ ছাড়', value: 2, fill: '#2A1803' },
+            { label: '৳১ ছাড়', value: 1, fill: '#062033' },
+            { label: '৳২ ছাড়', value: 2, fill: '#2B081C' },
+            { label: '৳১ ছাড়', value: 1, fill: '#190933' },
+            { label: '৳২ ছাড়', value: 2, fill: '#06281E' }
         ];
 
         function persistState() {
@@ -2133,225 +1918,10 @@
             safeStorageSet('sifx_current_user_v1', JSON.stringify(currentPlayer));
             safeStorageSet('sifx_spin_discount_v1', JSON.stringify(normalizeSpinDiscount(activeSpinDiscount)));
             safeStorageSet('sifx_last_spin_ts_v1', String(lastSpinTimestamp || 0));
-            safeStorageSet('sifx_partner_unlocked_v1', partnerUnlocked ? '1' : '0');
-            safeStorageSet('sifx_partner_cfg_v1', JSON.stringify(partnerConfig));
             safeStorageSet('sifx_payment_cfg_v1', JSON.stringify(paymentConfig));
+            safeStorageSet('sifx_partner_cfg_v1', JSON.stringify(partnerConfig));
+            safeStorageSet('sifx_partner_unlocked_v1', partnerUnlocked ? '1' : '0');
             safeStorageSet('sifx_operating_override_v1', operatingOverride);
-        }
-
-        function getDhakaDateKey(dateObj = new Date()) {
-            try {
-                const parts = new Intl.DateTimeFormat('en-CA', {
-                    timeZone: 'Asia/Dhaka',
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit'
-                }).formatToParts(dateObj);
-                const map = {};
-                parts.forEach(p => { map[p.type] = p.value; });
-                if (map.year && map.month && map.day) {
-                    return `${map.year}-${map.month}-${map.day}`;
-                }
-            } catch (err) {}
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function getOrderDateKey(ord) {
-            if (ord && ord.orderDateKey) return String(ord.orderDateKey).trim();
-            return getDhakaDateKey();
-        }
-
-        function classifyOrderBucket(ord) {
-            const st = String((ord && ord.status) || '').trim();
-            if (st.includes('বাতিল')) return 'CANCELLED';
-            if (st.includes('সম্পন্ন') || st.includes('ভেরিফাইড') || Boolean(ord && ord.uidVerified)) {
-                return 'COMPLETED';
-            }
-            return 'PENDING';
-        }
-
-        function isOrderVerified(ord) {
-            if (!ord || typeof ord !== 'object') return false;
-            return Boolean(ord.uidVerified) || String(ord.status || '').includes('ভেরিফাইড') || String(ord.status || '').includes('সম্পন্ন');
-        }
-
-        function getOrderStatusStyle(status) {
-            const st = String(status || '').trim();
-            if (st.includes('বাতিল')) {
-                return 'bg-rose-500/20 text-rose-300 border border-rose-500/45';
-            }
-            if (st.includes('ভেরিফাইড') || st.includes('সম্পন্ন')) {
-                return 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
-            }
-            return 'bg-amber-500/15 text-amber-300 border border-amber-400/45';
-        }
-
-        function updateOrderBadges() {
-            const headerCount = document.getElementById('header-order-status-count');
-            if (headerCount) {
-                headerCount.textContent = String(ordersList.length);
-            }
-        }
-
-        function renderOrderCard(ord) {
-            const verified = isOrderVerified(ord);
-            const safeOrderId = escapeHtml(ord.orderId);
-            const safePkg = escapeHtml(ord.packageName);
-            const safePhone = escapeHtml(ord.phone);
-            const safeUid = escapeHtml(ord.uid);
-            const safeMethod = escapeHtml(ord.method || 'Nagad');
-            const safeTrx = escapeHtml(ord.trxId || '-');
-            const safeStatus = escapeHtml(ord.status || '🟢 পেন্ডিং / প্রসেসিং');
-            const safeDate = escapeHtml(ord.createdAt || getOrderDateKey(ord));
-            const safePaid = escapeHtml(formatBdtPrice(ord.finalPaid));
-
-            return `
-                <div class="bg-[#050507] border ${verified ? 'border-emerald-400/45' : 'border-neutral-800'} rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1 min-w-0">
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <strong class="font-display text-cyan-300">${safeOrderId}</strong>
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${getOrderStatusStyle(ord.status)}">${safeStatus}</span>
-                            ${verified ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/40">✔️ UID ভেরিফাইড</span>` : ''}
-                        </div>
-                        <p class="text-sm font-extrabold text-white truncate">${safePkg} — <span class="text-emerald-400 font-display">৳${safePaid}</span></p>
-                        <p class="text-[11px] text-slate-300">ফোন: <span class="font-display text-cyan-200">${safePhone}</span> • UID: <span class="font-display text-amber-300">${safeUid}</span> • ${safeMethod}: <span class="font-display text-pink-300">${safeTrx}</span></p>
-                        <p class="text-[10px] text-slate-400">সময়: ${safeDate}</p>
-                    </div>
-                </div>
-            `;
-        }
-
-        function openOrderStatusModal() {
-            renderOrderStatusModal();
-            openModal('order-status-modal');
-        }
-
-        function resetOrderModalSearch() {
-            const searchEl = document.getElementById('order-status-modal-search');
-            if (searchEl) searchEl.value = '';
-            renderOrderStatusModal();
-        }
-
-        function renderOrderStatusModal() {
-            const listEl = document.getElementById('order-status-modal-list');
-            const searchEl = document.getElementById('order-status-modal-search');
-            if (!listEl) return;
-
-            const q = (searchEl ? searchEl.value.trim() : '').toUpperCase();
-            const phoneDigits = normalizeBdPhoneDigits(q);
-            const matches = ordersList.filter(o => {
-                if (!q) return true;
-                return (
-                    String(o.orderId || '').toUpperCase().includes(q) ||
-                    String(o.uid || '').toUpperCase().includes(q) ||
-                    String(o.trxId || '').toUpperCase().includes(q) ||
-                    String(o.packageName || '').toUpperCase().includes(q) ||
-                    (phoneDigits.length >= 3 && normalizeBdPhoneDigits(o.phone || '').includes(phoneDigits))
-                );
-            });
-
-            if (matches.length === 0) {
-                const msg = q
-                    ? `"${escapeHtml(q)}" এর সাথে মিলে এমন কোনো অর্ডার পাওয়া যায়নি।`
-                    : escapeHtml(EMPTY_ORDER_STATUS_MESSAGE);
-                listEl.innerHTML = `<div class="text-center py-8 px-4 bg-black border border-neutral-800 rounded-2xl text-xs sm:text-sm text-slate-300">${msg}</div>`;
-                return;
-            }
-
-            listEl.innerHTML = matches.map(renderOrderCard).join('');
-            refreshLucideIcons();
-        }
-
-        function computePartnerSalesBreakdown(list) {
-            const source = Array.isArray(list) ? list : [];
-            let totalOrders = source.length;
-            let completedCount = 0;
-            let pendingCount = 0;
-            let cancelledCount = 0;
-            let completedAmount = 0;
-            let pendingAmount = 0;
-            let cancelledAmount = 0;
-            let totalSalesAmount = 0;
-
-            source.forEach(ord => {
-                const bucket = classifyOrderBucket(ord);
-                const paid = Math.max(0, Number(ord && ord.finalPaid) || 0);
-                if (bucket === 'CANCELLED') {
-                    cancelledCount += 1;
-                    cancelledAmount += paid;
-                } else if (bucket === 'COMPLETED') {
-                    completedCount += 1;
-                    completedAmount += paid;
-                    totalSalesAmount += paid;
-                } else {
-                    pendingCount += 1;
-                    pendingAmount += paid;
-                    totalSalesAmount += paid;
-                }
-            });
-
-            const commissionAmount = Math.round(
-                (totalSalesAmount * (Number(partnerConfig.commissionRate) || 0)) / 100
-            );
-
-            return {
-                totalOrders,
-                completedCount,
-                pendingCount,
-                cancelledCount,
-                completedAmount,
-                pendingAmount,
-                cancelledAmount,
-                totalSalesAmount,
-                commissionAmount
-            };
-        }
-
-        function openPartnerPhoneModal() {
-            if (!partnerUnlocked) {
-                openPartnerLoginModal();
-                return;
-            }
-            const stats = computePartnerSalesBreakdown(ordersList);
-            const compEl = document.getElementById('phone-modal-stat-completed');
-            const pendEl = document.getElementById('phone-modal-stat-pending');
-            const cancEl = document.getElementById('phone-modal-stat-cancelled');
-            const salesEl = document.getElementById('phone-modal-stat-sales');
-            const boxEl = document.getElementById('partner-phone-modal-orders');
-
-            if (compEl) compEl.textContent = String(stats.completedCount);
-            if (pendEl) pendEl.textContent = String(stats.pendingCount);
-            if (cancEl) cancEl.textContent = String(stats.cancelledCount);
-            if (salesEl) salesEl.textContent = `৳${formatBdtPrice(stats.totalSalesAmount)}`;
-
-            if (boxEl) {
-                if (!ordersList.length) {
-                    boxEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">${escapeHtml(EMPTY_ORDER_STATUS_MESSAGE)}</p>`;
-                } else {
-                    boxEl.innerHTML = ordersList.slice(0, 8).map(ord => `
-                        <div class="bg-black border border-neutral-800 rounded-xl p-2.5 text-xs space-y-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <strong class="font-display text-cyan-300">${escapeHtml(ord.orderId)}</strong>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${getOrderStatusStyle(ord.status)}">${escapeHtml(ord.status)}</span>
-                            </div>
-                            <p class="font-bold text-white">${escapeHtml(ord.packageName)} — <span class="text-emerald-400 font-display">৳${escapeHtml(formatBdtPrice(ord.finalPaid))}</span></p>
-                            <p class="text-[11px] text-slate-400">UID: <span class="font-display text-amber-200">${escapeHtml(ord.uid)}</span> • ${escapeHtml(ord.createdAt || getOrderDateKey(ord))}</p>
-                        </div>
-                    `).join('');
-                }
-            }
-
-            openModal('partner-phone-modal');
-        }
-
-        function partnerCancelOrder(orderId) {
-            if (orderId) {
-                showToast('পার্টনার অপশন থেকে অর্ডার বাতিল করা যাবে না!', 'error');
-            }
-            if (partnerUnlocked) renderPartnerPanel();
         }
 
         function isPlayerAuthenticated() {
@@ -2568,6 +2138,7 @@
             refreshLucideIcons();
         }
 
+        // --- Partner Panel Logic ---
         function openPartnerPanel() {
             if (!partnerUnlocked) {
                 openPartnerLoginModal();
@@ -2605,7 +2176,7 @@
             persistState();
             closeModal('partner-login-modal');
             switchTab('partner');
-            showToast(`স্বাগতম, ${partnerConfig.partnerName}! পার্টনার ড্যাশবোর্ড চালু হয়েছে।`, 'success');
+            showToast(`স্বাগতম, ${partnerConfig.partnerName}! পার্টনার প্যানেল চালু হয়েছে।`, 'success');
         }
 
         function logoutPartnerPanel() {
@@ -2615,85 +2186,15 @@
             showToast('পার্টনার সেশন লগআউট হয়েছে।', 'info');
         }
 
-        function partnerSaveProfile() {
-            const methodEl = document.getElementById('partner-pay-method-input');
-            const numEl = document.getElementById('partner-pay-number-input');
-            const rateEl = document.getElementById('partner-commission-rate-input');
-
-            const rawNum = numEl ? numEl.value.trim() : '';
-            if (rawNum && !isValidBdMobileNumber(rawNum)) {
-                showToast('পার্টনার নম্বর অবশ্যই 01 দিয়ে শুরু এবং ১১ সংখ্যার হতে হবে!', 'error');
-                if (numEl) numEl.focus();
-                return;
-            }
-
-            partnerConfig.payoutMethod = methodEl && methodEl.value === 'Upay' ? 'Upay' : 'Nagad';
-            partnerConfig.payoutNumber = rawNum ? normalizeBdPhoneDigits(rawNum) : '';
-            if (rateEl) {
-                const parsedRate = Number(rateEl.value);
-                if (!Number.isNaN(parsedRate) && parsedRate >= 0 && parsedRate <= 50) {
-                    partnerConfig.commissionRate = parsedRate;
-                }
-            }
-
-            persistState();
-            renderPartnerPanel();
-            showToast('পার্টনার পেমেন্ট ও কমিশন তথ্য সংরক্ষণ করা হয়েছে!', 'success');
-        }
-
-        function partnerSetBucketFilter(bucketKey) {
-            const normalized = ['ALL', 'COMPLETED', 'CANCELLED', 'PENDING'].includes(bucketKey)
-                ? bucketKey
-                : 'ALL';
-            const selEl = document.getElementById('partner-order-status-filter');
-            if (selEl) selEl.value = normalized;
+        function setPartnerFilterTab(tab) {
+            partnerFilterTab = ['ALL', 'COMPLETED', 'PENDING', 'CANCELLED'].includes(tab) ? tab : 'ALL';
             document.querySelectorAll('.partner-tab-btn').forEach(btn => {
-                const b = btn.getAttribute('data-partner-bucket') || 'ALL';
-                if (b === normalized) {
-                    btn.className = 'partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald cursor-pointer whitespace-nowrap';
-                } else if (b === 'COMPLETED') {
-                    btn.className = 'partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-emerald-300 border border-emerald-500/40 cursor-pointer whitespace-nowrap';
-                } else if (b === 'CANCELLED') {
-                    btn.className = 'partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-rose-300 border border-rose-500/40 cursor-pointer whitespace-nowrap';
-                } else if (b === 'PENDING') {
-                    btn.className = 'partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-amber-300 border border-amber-500/40 cursor-pointer whitespace-nowrap';
-                } else {
-                    btn.className = 'partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-cyan-200 border border-cyan-500/40 cursor-pointer whitespace-nowrap';
-                }
+                const isCurrent = btn.getAttribute('data-tab') === partnerFilterTab;
+                btn.className = isCurrent
+                    ? 'partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald cursor-pointer'
+                    : 'partner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-slate-300 border border-neutral-700 cursor-pointer';
             });
             renderPartnerPanel();
-        }
-
-        function partnerResetFilters() {
-            const sEl = document.getElementById('partner-order-search');
-            if (sEl) sEl.value = '';
-            partnerSetBucketFilter('ALL');
-        }
-
-        function renderPartnerDetailBucketList(containerId, badgeId, items, accentColorClass) {
-            const box = document.getElementById(containerId);
-            const badge = document.getElementById(badgeId);
-            const sumAmt = items.reduce((acc, o) => acc + (Math.max(0, Number(o.finalPaid) || 0)), 0);
-            if (badge) {
-                badge.textContent = `${items.length} • ৳${formatBdtPrice(sumAmt)}`;
-            }
-            if (!box) return;
-            if (!items.length) {
-                box.innerHTML = '<p class="text-[11px] text-slate-500 py-3 text-center">কোনো অর্ডার নেই</p>';
-                return;
-            }
-            box.innerHTML = items.map(ord => `
-                <div class="bg-black border border-neutral-800 rounded-xl p-2.5 space-y-1">
-                    <div class="flex items-center justify-between gap-1">
-                        <strong class="font-display text-[11px] text-cyan-300">${escapeHtml(ord.orderId)}</strong>
-                        <span class="font-display text-[11px] font-bold ${accentColorClass}">৳${escapeHtml(formatBdtPrice(ord.finalPaid))}</span>
-                    </div>
-                    <p class="text-[11px] font-bold text-white truncate">${escapeHtml(ord.packageName)}</p>
-                    <p class="text-[10px] text-slate-400">UID: <span class="font-display text-amber-200">${escapeHtml(ord.uid)}</span> • <span class="font-display">${escapeHtml(ord.phone)}</span></p>
-                    <p class="text-[10px] text-slate-400">Trx: <span class="font-display text-pink-300">${escapeHtml(ord.trxId)}</span></p>
-                    <p class="text-[10px] text-slate-500">${escapeHtml(ord.createdAt || getOrderDateKey(ord))}</p>
-                </div>
-            `).join('');
         }
 
         function renderPartnerPanel() {
@@ -2702,88 +2203,57 @@
                 const metaEl = document.getElementById('partner-session-meta');
                 const totalEl = document.getElementById('partner-stat-total-orders');
                 const compEl = document.getElementById('partner-stat-completed-orders');
-                const compAmtEl = document.getElementById('partner-stat-completed-amount');
                 const pendEl = document.getElementById('partner-stat-pending-orders');
-                const pendAmtEl = document.getElementById('partner-stat-pending-amount');
                 const cancEl = document.getElementById('partner-stat-cancelled-orders');
-                const cancAmtEl = document.getElementById('partner-stat-cancelled-amount');
                 const volEl = document.getElementById('partner-stat-volume');
                 const commEl = document.getElementById('partner-stat-commission');
                 const rateLblEl = document.getElementById('partner-commission-rate-label');
 
-                const methodInp = document.getElementById('partner-pay-method-input');
-                const numInp = document.getElementById('partner-pay-number-input');
-                const rateInp = document.getElementById('partner-commission-rate-input');
+                if (titleEl) titleEl.textContent = `${partnerConfig.partnerName || 'পার্টনার'} • পার্টনার প্যানেল`;
+                if (metaEl) metaEl.textContent = `কমিশন হার: ${partnerConfig.commissionRate}% • লাইভ বিক্রির ডিটেইলস`;
 
-                if (titleEl) titleEl.textContent = `${partnerConfig.partnerName || 'পার্টনার'} • ফোন পার্টনার ড্যাশবোর্ড`;
-                if (metaEl) {
-                    const payoutInfo = partnerConfig.payoutNumber
-                        ? `${partnerConfig.payoutMethod}: ${partnerConfig.payoutNumber}`
-                        : 'পেমেন্ট নম্বর সেট করুন';
-                    metaEl.textContent = `কমিশন: ${partnerConfig.commissionRate}% • ${payoutInfo} • অর্ডার বাতিল ও ডেট পরিবর্তন লকড`;
-                }
+                const completedOrders = ordersList.filter(o =>
+                    String(o.status || '').includes('সম্পন্ন') || String(o.status || '').includes('ভেরিফাইড')
+                );
+                const cancelledOrders = ordersList.filter(o => String(o.status || '').includes('বাতিল'));
+                const pendingOrders = ordersList.filter(o =>
+                    !String(o.status || '').includes('সম্পন্ন') &&
+                    !String(o.status || '').includes('ভেরিফাইড') &&
+                    !String(o.status || '').includes('বাতিল')
+                );
 
-                if (methodInp) methodInp.value = partnerConfig.payoutMethod || 'Nagad';
-                if (numInp) numInp.value = partnerConfig.payoutNumber || '';
-                if (rateInp) rateInp.value = String(partnerConfig.commissionRate);
+                const validOrders = ordersList.filter(o => !String(o.status || '').includes('বাতিল'));
+                const totalVolume = validOrders.reduce((sum, o) => sum + (Number(o.finalPaid) || 0), 0);
+                const commissionEarned = Math.round((totalVolume * (Number(partnerConfig.commissionRate) || 0)) / 100);
+
+                if (totalEl) totalEl.textContent = String(ordersList.length);
+                if (compEl) compEl.textContent = String(completedOrders.length);
+                if (pendEl) pendEl.textContent = String(pendingOrders.length);
+                if (cancEl) cancEl.textContent = String(cancelledOrders.length);
+                if (volEl) volEl.textContent = `৳${formatBdtPrice(totalVolume)}`;
+                if (commEl) commEl.textContent = `৳${formatBdtPrice(commissionEarned)}`;
                 if (rateLblEl) rateLblEl.textContent = String(partnerConfig.commissionRate);
-
-                const stats = computePartnerSalesBreakdown(ordersList);
-
-                if (totalEl) totalEl.textContent = String(stats.totalOrders);
-                if (compEl) compEl.textContent = String(stats.completedCount);
-                if (compAmtEl) compAmtEl.textContent = `৳${formatBdtPrice(stats.completedAmount)}`;
-                if (pendEl) pendEl.textContent = String(stats.pendingCount);
-                if (pendAmtEl) pendAmtEl.textContent = `৳${formatBdtPrice(stats.pendingAmount)}`;
-                if (cancEl) cancEl.textContent = String(stats.cancelledCount);
-                if (cancAmtEl) cancAmtEl.textContent = `৳${formatBdtPrice(stats.cancelledAmount)}`;
-                if (volEl) volEl.textContent = `৳${formatBdtPrice(stats.totalSalesAmount)}`;
-                if (commEl) commEl.textContent = `৳${formatBdtPrice(stats.commissionAmount)}`;
-
-                renderPartnerDetailBucketList(
-                    'partner-detail-completed-list',
-                    'partner-detail-completed-badge',
-                    ordersList.filter(o => classifyOrderBucket(o) === 'COMPLETED'),
-                    'text-emerald-400'
-                );
-                renderPartnerDetailBucketList(
-                    'partner-detail-cancelled-list',
-                    'partner-detail-cancelled-badge',
-                    ordersList.filter(o => classifyOrderBucket(o) === 'CANCELLED'),
-                    'text-rose-400'
-                );
-                renderPartnerDetailBucketList(
-                    'partner-detail-pending-list',
-                    'partner-detail-pending-badge',
-                    ordersList.filter(o => classifyOrderBucket(o) === 'PENDING'),
-                    'text-amber-300'
-                );
 
                 const listEl = document.getElementById('partner-orders-list');
                 const searchEl = document.getElementById('partner-order-search');
-                const statusEl = document.getElementById('partner-order-status-filter');
-                const countBadge = document.getElementById('partner-filtered-count-badge');
                 if (!listEl) return;
 
-                const q = (searchEl ? searchEl.value.trim() : '').toUpperCase();
-                const statusFilter = statusEl ? String(statusEl.value || 'ALL') : 'ALL';
+                let baseList = ordersList;
+                if (partnerFilterTab === 'COMPLETED') baseList = completedOrders;
+                else if (partnerFilterTab === 'PENDING') baseList = pendingOrders;
+                else if (partnerFilterTab === 'CANCELLED') baseList = cancelledOrders;
 
-                const matches = ordersList.filter(o => {
-                    const bucket = classifyOrderBucket(o);
-                    const oDate = getOrderDateKey(o);
-                    if (statusFilter !== 'ALL' && bucket !== statusFilter) return false;
+                const q = (searchEl ? searchEl.value.trim() : '').toUpperCase();
+                const matches = baseList.filter(o => {
                     if (!q) return true;
                     return (
                         String(o.orderId || '').toUpperCase().includes(q) ||
                         String(o.uid || '').toUpperCase().includes(q) ||
                         String(o.phone || '').toUpperCase().includes(q) ||
                         String(o.trxId || '').toUpperCase().includes(q) ||
-                        String(o.packageName || '').toUpperCase().includes(q) ||
-                        oDate.includes(q)
+                        String(o.packageName || '').toUpperCase().includes(q)
                     );
                 });
-
-                if (countBadge) countBadge.textContent = `${matches.length}টি অর্ডার`;
 
                 if (matches.length === 0) {
                     listEl.innerHTML = `<p class="text-slate-400 text-xs sm:text-sm text-center py-5">${escapeHtml(EMPTY_ORDER_STATUS_MESSAGE)}</p>`;
@@ -2791,35 +2261,30 @@
                 }
 
                 listEl.innerHTML = matches.map(ord => {
-                    const bucket = classifyOrderBucket(ord);
+                    const isCancelled = String(ord.status || '').includes('বাতিল');
                     const verified = isOrderVerified(ord);
-                    const isCancelled = bucket === 'CANCELLED';
                     const safeOrderId = escapeHtml(ord.orderId);
-                    const safeDateLabel = escapeHtml(ord.createdAt || getOrderDateKey(ord));
-                    const orderComm = isCancelled
-                        ? 0
-                        : Math.round(((Number(ord.finalPaid) || 0) * (Number(partnerConfig.commissionRate) || 0)) / 100);
+                    const orderComm = isCancelled ? 0 : Math.round(((Number(ord.finalPaid) || 0) * (Number(partnerConfig.commissionRate) || 0)) / 100);
                     return `
                         <div class="bg-[#050507] border ${isCancelled ? 'border-rose-500/45' : verified ? 'border-emerald-400/50' : 'border-neutral-800'} rounded-xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2 text-xs">
                                     <strong class="font-display text-cyan-300">${safeOrderId}</strong>
-                                    <span class="px-2 py-0.5 rounded bg-black border border-neutral-800 text-[11px] text-amber-200">তারিখ/সময়: ${safeDateLabel}</span>
                                     <span class="text-slate-200">ফোন: <strong class="font-display">${escapeHtml(ord.phone)}</strong></span>
                                     <span class="text-amber-300">UID: <strong class="font-display">${escapeHtml(ord.uid)}</strong></span>
-                                    <span class="text-pink-300">Trx: <strong class="font-display">${escapeHtml(ord.trxId)}</strong></span>
-                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${getOrderStatusStyle(ord.status)}">${escapeHtml(ord.status)}</span>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getOrderStatusStyle(ord.status)}">${escapeHtml(ord.status)}</span>
                                 </div>
                                 <p class="text-sm font-bold text-white">${escapeHtml(ord.packageName)} — <span class="text-emerald-400 font-display">৳${escapeHtml(formatBdtPrice(ord.finalPaid))}</span> • <span class="text-pink-300 font-display">কমিশন: +৳${escapeHtml(formatBdtPrice(orderComm))}</span></p>
+                                <p class="text-[11px] text-slate-400">তারিখ (লক): <span class="text-slate-300">${escapeHtml(ord.createdAt || '-')}</span> • ${escapeHtml(ord.method)} (${escapeHtml(ord.trxId)})</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                ${isCancelled
-                                    ? `<span class="px-3 py-1.5 rounded-xl bg-rose-950/70 text-rose-300 border border-rose-500/40 text-xs font-bold">বাতিল হয়েছে (পরিবর্তনযোগ্য নয়)</span>`
-                                    : `<select data-partner-status-select="${safeOrderId}" class="bg-black border border-neutral-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white cursor-pointer">
-                                        <option value="🟢 পেন্ডিং / প্রসেসিং" ${bucket === 'PENDING' ? 'selected' : ''}>🟢 অর্ডার পেন্ডিং</option>
-                                        <option value="✅ সম্পন্ন" ${bucket === 'COMPLETED' ? 'selected' : ''}>✅ অর্ডার কমপ্লিট</option>
-                                    </select>`
-                                }
+                                ${isCancelled ? '<span class="text-xs font-bold text-rose-300 px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/40">বাতিল অর্ডার (লক)</span>' : `
+                                <select data-partner-status-select="${safeOrderId}" class="bg-black border border-neutral-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white cursor-pointer">
+                                    <option value="🟢 পেন্ডিং / প্রসেসিং" ${String(ord.status || '').includes('পেন্ডিং') ? 'selected' : ''}>🟢 পেন্ডিং / প্রসেসিং</option>
+                                    <option value="✅ সম্পন্ন" ${String(ord.status || '').includes('সম্পন্ন') ? 'selected' : ''}>✅ সম্পন্ন</option>
+                                    <option value="✔️ ভেরিফাইড" ${String(ord.status || '').includes('ভেরিফাইড') ? 'selected' : ''}>✔️ ভেরিফাইড</option>
+                                </select>
+                                `}
                             </div>
                         </div>
                     `;
@@ -2837,32 +2302,24 @@
         }
 
         function partnerUpdateOrderStatus(orderId, nextStatus) {
-            const idx = ordersList.findIndex(o => o.orderId === orderId);
-            if (idx === -1) return;
-            const cleanNext = String(nextStatus || '').trim();
-            if (cleanNext.includes('বাতিল') || cleanNext.toUpperCase().includes('CANCEL')) {
+            if (String(nextStatus).includes('বাতিল')) {
+                showToast('পার্টনার প্যানেল থেকে অর্ডার বাতিল করা যাবে না!', 'error');
                 renderPartnerPanel();
-                showToast('পার্টনার অপশন থেকে অর্ডার বাতিল করা যাবে না!', 'error');
                 return;
             }
-            ordersList[idx].status = cleanNext;
-            if (cleanNext.includes('ভেরিফাইড') || cleanNext.includes('সম্পন্ন')) {
+            const idx = ordersList.findIndex(o => o.orderId === orderId);
+            if (idx === -1) return;
+            if (String(ordersList[idx].status || '').includes('বাতিল')) {
+                showToast('বাতিল হওয়া অর্ডার পরিবর্তন করা যাবে না।', 'error');
+                return;
+            }
+            ordersList[idx].status = nextStatus;
+            if (String(nextStatus).includes('ভেরিফাইড') || String(nextStatus).includes('সম্পন্ন')) {
                 ordersList[idx].uidVerified = true;
             }
             persistState();
             syncAllOrderViews();
-            showToast(`পার্টনার আপডেট: ${orderId} → ${cleanNext}`, 'success');
-        }
-
-        function partnerToggleOrderUidVerify(orderId) {
-            const idx = ordersList.findIndex(o => o.orderId === orderId);
-            if (idx === -1) return;
-            const nextVerified = !Boolean(ordersList[idx].uidVerified);
-            ordersList[idx].uidVerified = nextVerified;
-            ordersList[idx].status = nextVerified ? '✔️ ভেরিফাইড' : '🟢 পেন্ডিং / প্রসেসিং';
-            persistState();
-            syncAllOrderViews();
-            showToast(`পার্টনার আইডি ভেরিফিকেশন আপডেট হয়েছে (${orderId})`, 'success');
+            showToast(`পার্টনার আপডেট: ${orderId} → ${nextStatus}`, 'success');
         }
 
         // --- Package Options & Catalog ---
@@ -2877,9 +2334,17 @@
         }
 
         function updatePackageSelectionStyles() {
-            document.querySelectorAll('.pkg-option-chip').forEach(btn => {
-                const pillCat = btn.getAttribute('data-category') || 'ALL';
-                btn.classList.toggle('is-selected', pillCat === selectedCategory);
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                const catVal = btn.getAttribute('data-category') || 'ALL';
+                if (catVal === selectedCategory) {
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap neon-btn-emerald cursor-pointer';
+                } else if (catVal === 'FC Points') {
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-500/40 cursor-pointer';
+                } else if (catVal === 'Silver Points') {
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40 cursor-pointer';
+                } else {
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-cyan-200 border border-cyan-500/40 cursor-pointer';
+                }
             });
         }
 
@@ -3252,7 +2717,6 @@
 
             const orderEntry = {
                 orderId: 'SFX' + Math.floor(100000 + Math.random() * 900000),
-                orderDateKey: getDhakaDateKey(),
                 playerName: currentPlayer ? currentPlayer.name : 'প্লেয়ার',
                 phone: phoneDigits,
                 uid: uidVal,
@@ -3496,58 +2960,254 @@
             );
         }
 
-        function formatOrderDetailsForAi(ord) {
-            if (!ord) {
-                return 'কোনো অর্ডার পাওয়া যায়নি। নতুন অর্ডার দিলে বা সঠিক Order ID / ফোন / UID দিলে ডিটেলস দেখা যাবে।';
-            }
-            return [
-                `Order ID: ${ord.orderId}`,
-                `প্যাকেজ: ${ord.packageName} (${ord.category || 'FC Points'})`,
-                `গেম UID: ${ord.uid}`,
-                `ফোন: ${ord.phone}`,
-                `মাধ্যম: ${ord.method} | TrxID: ${ord.trxId}`,
-                `পরিশোধিত মূল্য: ৳${formatBdtPrice(ord.finalPaid)}`,
-                `স্ট্যাটাস: ${ord.status}`,
-                `সময়: ${ord.createdAt || getOrderDateKey(ord)}`
+        function buildPaymentDetailsSummary() {
+            const openNow = isStoreOpenForOrders();
+            const nagadNum = openNow ? paymentConfig.nagad : '১:০০–৯:৩০ PM BD';
+            const upayNum = openNow ? paymentConfig.upay : '১:০০–৯:৩০ PM BD';
+            const plain = [
+                'SIFX AI — নগদ ও উপায় পেমেন্ট তথ্য:',
+                `অর্ডার সময়: ১:০০–৯:৩০ PM BD (${openNow ? 'খোলা' : 'বন্ধ'})`,
+                `নগদ পার্সোনাল: ${nagadNum}`,
+                `উপায় পার্সোনাল: ${upayNum}`,
+                'টেলিগ্রাম সাপোর্ট: @SIFXTOPUP'
             ].join('\n');
+
+            lastAiSharedText = plain;
+            return {
+                html: `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-neutral-800">
+                            <span class="text-[11px] font-extrabold text-amber-300">নগদ ও উপায় পেমেন্ট তথ্য</span>
+                            <span class="text-[11px] font-bold ${openNow ? 'text-emerald-300' : 'text-rose-300'}">${openNow ? 'OPEN • ১:০০–৯:৩০ PM' : 'CLOSED • ১:০০–৯:৩০ PM'}</span>
+                        </div>
+                        <p class="text-pink-300 font-bold">নগদ পার্সোনাল: <strong class="font-display text-white">${escapeHtml(nagadNum)}</strong></p>
+                        <p class="text-amber-300 font-bold">উপায় পার্সোনাল: <strong class="font-display text-white">${escapeHtml(upayNum)}</strong></p>
+                        <p class="text-cyan-200">সাপোর্ট: <strong class="font-display text-white">@SIFXTOPUP</strong> • প্রতিদিন সকাল ৯টা – রাত ১২টা</p>
+                    </div>
+                `,
+                plainText: plain
+            };
         }
 
-        function openAiAssistantModal(queryText = '', mode = 'order') {
-            const cardEl = document.getElementById('sifx-ai-order-details-card');
-            const inputEl = document.getElementById('sifx-ai-prompt-input');
-            const q = String(queryText || (inputEl ? inputEl.value : '') || '').trim();
+        function buildOrderDetailsSummary(queryStr = '') {
+            const trimmedQuery = String(queryStr || '').trim();
+            const matched = findMatchingOrderForAi(trimmedQuery);
 
-            if (cardEl) {
-                if (mode === 'payment') {
-                    const infoText = [
-                        `নগদ পার্সোনাল: ${paymentConfig.nagad}`,
-                        `উপায় পার্সোনাল: ${paymentConfig.upay}`,
-                        `অর্ডার সময়: ১:০০–৯:৩০ PM BD`,
-                        `টেলিগ্রাম সাপোর্ট: @SIFXTOPUP`
-                    ].join('\n');
-                    lastAiSharedText = infoText;
-                    cardEl.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-xs text-amber-200 leading-relaxed">${escapeHtml(infoText)}</pre>`;
-                } else {
-                    const found = findMatchingOrderForAi(q);
-                    const formatted = formatOrderDetailsForAi(found);
-                    lastAiSharedText = formatted;
-                    cardEl.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-xs text-cyan-100 leading-relaxed">${escapeHtml(formatted)}</pre>`;
-                }
+            if (!matched) {
+                const msg = trimmedQuery
+                    ? `"${escapeHtml(trimmedQuery)}" এর সাথে মিলে এমন কোনো অর্ডার পাওয়া যায়নি।`
+                    : 'এখনো কোনো অর্ডার রেকর্ড পাওয়া যায়নি। একটি অর্ডার সম্পন্ন হলে এখানে অর্ডার ডিটেলস দেখা যাবে।';
+                const plain = trimmedQuery
+                    ? `SIFX AI — "${trimmedQuery}" এর জন্য কোনো অর্ডার পাওয়া যায়নি।`
+                    : 'SIFX AI — এখনো কোনো অর্ডার রেকর্ড পাওয়া যায়নি।';
+                lastAiSharedText = plain;
+                return {
+                    html: `<p class="text-slate-300 leading-relaxed">${msg}</p>`,
+                    plainText: plain
+                };
             }
 
+            const plain = [
+                'SIFX AI — অর্ডার ডিটেলস:',
+                `Order ID: ${matched.orderId}`,
+                `প্লেয়ার: ${matched.playerName || 'প্লেয়ার'}`,
+                `ফোন: ${matched.phone}`,
+                `গেম UID: ${matched.uid}`,
+                `প্যাকেজ: ${matched.packageName}`,
+                `পেমেন্ট: ${matched.method} • TrxID: ${matched.trxId}`,
+                `পরিশোধিত মূল্য: ৳${formatBdtPrice(matched.finalPaid)}`,
+                `স্ট্যাটাস: ${matched.status}`,
+                `সময়: ${matched.createdAt || '-'}`
+            ].join('\n');
+
+            lastAiSharedText = plain;
+
+            return {
+                html: `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-neutral-800">
+                            <span class="text-[11px] font-extrabold text-emerald-300">${trimmedQuery ? 'অনুসন্ধানকৃত অর্ডার' : 'সর্বশেষ অর্ডার'}</span>
+                            <strong class="font-display text-xs text-cyan-300">${escapeHtml(matched.orderId)}</strong>
+                        </div>
+                        <p class="text-white font-bold">প্লেয়ার: <span class="text-amber-300">${escapeHtml(matched.playerName || 'প্লেয়ার')}</span></p>
+                        <p class="text-cyan-200">ফোন নাম্বার: <strong class="font-display text-white">${escapeHtml(matched.phone)}</strong></p>
+                        <p class="text-amber-300">গেম UID: <strong class="font-display text-white">${escapeHtml(matched.uid)}</strong></p>
+                        <p class="text-slate-200">প্যাকেজ: <strong class="text-white">${escapeHtml(matched.packageName)}</strong></p>
+                        <p class="text-pink-300">মাধ্যম ও TrxID: <strong class="font-display">${escapeHtml(matched.method)} • ${escapeHtml(matched.trxId)}</strong></p>
+                        <p class="text-emerald-400 font-bold">পরিশোধিত মূল্য: <span class="font-display">৳${escapeHtml(formatBdtPrice(matched.finalPaid))}</span> • <span class="text-cyan-200">${escapeHtml(matched.status)}</span></p>
+                    </div>
+                `,
+                plainText: plain
+            };
+        }
+
+        function openAiAssistantModal(queryStr = '', mode = 'order') {
+            const summary = mode === 'payment'
+                ? buildPaymentDetailsSummary()
+                : buildOrderDetailsSummary(queryStr);
+            const cardEl = document.getElementById('sifx-ai-order-details-card');
+            if (cardEl) cardEl.innerHTML = summary.html;
             openModal('sifx-ai-modal');
+            refreshLucideIcons();
         }
 
         function handleAiChatSubmit(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const inputEl = document.getElementById('sifx-ai-prompt-input');
-            const q = inputEl ? inputEl.value.trim() : '';
-            openAiAssistantModal(q, 'order');
+            const queryText = inputEl ? inputEl.value.trim() : '';
+            openAiAssistantModal(queryText, 'order');
+            showToast(queryText ? `"${queryText}" এর অর্ডার তথ্য দেখানো হয়েছে।` : 'সর্বশেষ অর্ডার তথ্য দেখানো হয়েছে।', 'info');
         }
 
         function copyOrderDetailsViaAi() {
-            const textToCopy = lastAiSharedText || formatOrderDetailsForAi(ordersList[0] || null);
-            copyTextToClipboard(textToCopy, 'অর্ডার ডিটেলস কপি করা হয়েছে!');
+            const inputEl = document.getElementById('sifx-ai-prompt-input');
+            const summary = buildOrderDetailsSummary(lastAiSharedText ? '' : (inputEl ? inputEl.value.trim() : ''));
+            copyTextToClipboard(lastAiSharedText || summary.plainText, 'ডিটেলস কপি করা হয়েছে!');
+        }
+
+        // --- Order Status & ID Verification ---
+        function isOrderVerified(ord) {
+            if (!ord) return false;
+            return (
+                Boolean(ord.uidVerified) ||
+                String(ord.status || '').includes('ভেরিফাইড') ||
+                String(ord.status || '').includes('সম্পন্ন')
+            );
+        }
+
+        function getOrderStatusStyle(status) {
+            const st = String(status || '');
+            if (st.includes('ভেরিফাইড') || st.includes('সম্পন্ন')) {
+                return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50';
+            }
+            if (st.includes('বাতিল')) {
+                return 'bg-rose-500/20 text-rose-200 border-rose-400/50';
+            }
+            return 'bg-amber-500/15 text-amber-200 border-amber-400/45';
+        }
+
+        function renderVerificationBadge(ord) {
+            if (isOrderVerified(ord)) {
+                return `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[11px] font-bold">
+                        <span>🟢✅✔️ ভেরিফাইড</span>
+                    </span>
+                `;
+            }
+            return `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/40 text-cyan-200 text-[11px] font-bold">
+                    <span>🟢 পেন্ডিং • ✅✔️</span>
+                </span>
+            `;
+        }
+
+        function renderOrderCard(ord) {
+            const badgeCls = getOrderStatusStyle(ord.status);
+            const verified = isOrderVerified(ord);
+            const safeId = escapeHtml(ord.orderId);
+            const safePhone = escapeHtml(ord.phone);
+            const safeUid = escapeHtml(ord.uid);
+            const safePkg = escapeHtml(ord.packageName);
+            const safeMethod = escapeHtml(ord.method);
+            const safeTrx = escapeHtml(ord.trxId);
+            const safePaid = escapeHtml(formatBdtPrice(ord.finalPaid));
+            const safeCreated = escapeHtml(ord.createdAt || '');
+            const discountText = Number(ord.discountUsed) > 0
+                ? `<span class="text-[11px] text-amber-300 block">ছাড়: -৳${escapeHtml(formatBdtPrice(ord.discountUsed))}</span>`
+                : '';
+
+            return `
+                <article class="bg-black border ${verified ? 'border-emerald-400/55' : 'border-cyan-500/25'} rounded-2xl p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-800">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="w-5 h-5 rounded-full bg-emerald-400 text-black inline-flex items-center justify-center text-[11px] font-extrabold shrink-0">✓</span>
+                            <strong class="font-display text-xs sm:text-sm text-white">${safeId}</strong>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold border ${badgeCls}">${escapeHtml(ord.status)}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-display font-extrabold text-base text-emerald-400 block">৳${safePaid}</span>
+                            ${discountText}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-white">${safePkg}</p>
+                            <div class="flex items-center gap-3 flex-wrap mt-1 text-xs">
+                                <span class="text-cyan-200">ফোন: <strong class="font-display text-white">${safePhone}</strong></span>
+                                <span class="text-amber-300">গেম UID: <strong class="font-display">${safeUid}</strong></span>
+                            </div>
+                        </div>
+                        ${renderVerificationBadge(ord)}
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 bg-[#050507] border border-neutral-800 rounded-xl p-2 text-xs">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">মাধ্যম</span>
+                            <strong class="text-pink-400">${safeMethod}</strong>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">TrxID</span>
+                            <strong class="font-display text-cyan-300 break-all">${safeTrx}</strong>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">সময়</span>
+                            <strong class="text-slate-300 text-[11px]">${safeCreated}</strong>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function updateOrderBadges() {
+            const countEl = document.getElementById('header-order-status-count');
+            if (countEl) countEl.textContent = String(ordersList.length);
+        }
+
+        function openOrderStatusModal() {
+            renderOrderStatusModal();
+            openModal('order-status-modal');
+        }
+
+        function resetOrderModalSearch() {
+            const el = document.getElementById('order-status-modal-search');
+            if (el) el.value = '';
+            renderOrderStatusModal();
+        }
+
+        function renderOrderStatusModal() {
+            try {
+                const listEl = document.getElementById('order-status-modal-list');
+                const searchEl = document.getElementById('order-status-modal-search');
+                if (!listEl) return;
+
+                const q = (searchEl ? searchEl.value.trim() : '').toUpperCase();
+                const matches = ordersList.filter(o => {
+                    if (!q) return true;
+                    return (
+                        String(o.orderId || '').toUpperCase().includes(q) ||
+                        String(o.phone || '').toUpperCase().includes(q) ||
+                        String(o.uid || '').toUpperCase().includes(q) ||
+                        String(o.packageName || '').toUpperCase().includes(q) ||
+                        String(o.trxId || '').toUpperCase().includes(q)
+                    );
+                });
+
+                if (matches.length === 0) {
+                    const emptyText = q
+                        ? `"${escapeHtml(q)}" এর সাথে মিলে এমন কোনো অর্ডার পাওয়া যায়নি।`
+                        : escapeHtml(EMPTY_ORDER_STATUS_MESSAGE);
+                    listEl.innerHTML = `
+                        <div class="text-center py-8 px-4 bg-black border border-cyan-500/30 rounded-2xl text-xs sm:text-sm text-slate-200 font-semibold leading-relaxed">
+                            ${emptyText}
+                        </div>
+                    `;
+                    return;
+                }
+
+                listEl.innerHTML = matches.map(renderOrderCard).join('');
+                refreshLucideIcons();
+            } catch (err) {}
         }
 
         function resetLiveTrackerSearch() {
@@ -4055,173 +3715,136 @@
         // --- Delegated Event Handling ---
         function dispatchAction(action, el) {
             if (!action || !el) return;
-            try {
-                switch (action) {
-                    case 'go-store':
-                        switchTab('store');
-                        showToast('স্টোর ভিউ খোলা হয়েছে', 'info');
-                        break;
-                    case 'scroll-catalog':
-                        scrollToCatalog();
-                        showToast('প্যাকেজ ক্যাটালগে যাওয়া হচ্ছে...', 'info');
-                        break;
-                    case 'open-order-status':
-                        openOrderStatusModal();
-                        showToast('অর্ডার স্ট্যাটাস খোলা হয়েছে', 'info');
-                        break;
-                    case 'view-order-status-from-success': {
-                        closeModal('order-success-3d-modal');
-                        const modalSearchEl = document.getElementById('order-status-modal-search');
-                        if (modalSearchEl && lastSubmittedOrderId) {
-                            modalSearchEl.value = lastSubmittedOrderId;
-                        }
-                        openOrderStatusModal();
-                        break;
+            switch (action) {
+                case 'go-store':
+                    switchTab('store');
+                    break;
+                case 'scroll-catalog':
+                    scrollToCatalog();
+                    break;
+                case 'open-order-status':
+                    openOrderStatusModal();
+                    break;
+                case 'view-order-status-from-success': {
+                    closeModal('order-success-3d-modal');
+                    const modalSearchEl = document.getElementById('order-status-modal-search');
+                    if (modalSearchEl && lastSubmittedOrderId) {
+                        modalSearchEl.value = lastSubmittedOrderId;
                     }
-                    case 'open-ai-assistant':
-                        openAiAssistantModal('', 'order');
-                        showToast('SIFX AI অ্যাসিস্ট্যান্ট চালু হয়েছে', 'info');
-                        break;
-                    case 'ai-latest-order': {
-                        const inputEl = document.getElementById('sifx-ai-prompt-input');
-                        if (inputEl) inputEl.value = '';
-                        openAiAssistantModal('', 'order');
-                        break;
-                    }
-                    case 'ai-payment-info':
-                        openAiAssistantModal('', 'payment');
-                        break;
-                    case 'ai-copy-order':
-                        copyOrderDetailsViaAi();
-                        break;
-                    case 'open-partner-panel':
-                        openPartnerPanel();
-                        showToast('পার্টনার প্যানেল অপশন ট্রিগার হয়েছে', 'info');
-                        break;
-                    case 'open-partner-phone-modal':
-                        openPartnerPhoneModal();
-                        break;
-                    case 'partner-open-full-view':
-                        closeModal('partner-phone-modal');
-                        openPartnerPanel();
-                        break;
-                    case 'partner-cancel-order':
-                        partnerCancelOrder(el.getAttribute('data-order-id') || '');
-                        break;
-                    case 'partner-filter-tab':
-                        partnerSetBucketFilter(
-                            el.getAttribute('data-partner-filter') ||
-                            el.getAttribute('data-partner-bucket') ||
-                            'ALL'
-                        );
-                        break;
-                    case 'partner-reset-filters':
-                        partnerResetFilters();
-                        break;
-                    case 'partner-logout':
-                        logoutPartnerPanel();
-                        break;
-                    case 'partner-save-profile':
-                        partnerSaveProfile();
-                        break;
-                    case 'partner-toggle-verify':
-                        partnerToggleOrderUidVerify(el.getAttribute('data-order-id') || '');
-                        break;
-                    case 'open-admin-gate':
-                        openAdminGate();
-                        showToast('এডমিন পিন গেট খোলা হয়েছে', 'info');
-                        break;
-                    case 'open-spin':
-                        openSpinModal();
-                        showToast('২৪-ঘণ্টা লাকি স্পিন খোলা হয়েছে', 'info');
-                        break;
-                    case 'open-signup':
-                        openAuthModal('signup');
-                        showToast('সাইন আপ ফর্ম খোলা হয়েছে', 'info');
-                        break;
-                    case 'open-login':
-                        openAuthModal('login');
-                        showToast('লগইন ফর্ম খোলা হয়েছে', 'info');
-                        break;
-                    case 'logout-player':
-                        logoutPlayer();
-                        break;
-                    case 'switch-auth-tab':
-                        setAuthTab(el.getAttribute('data-auth-tab') || 'login');
-                        break;
-                    case 'select-category':
-                        selectPackageOption(el.getAttribute('data-category') || 'ALL');
-                        break;
-                    case 'reset-catalog':
-                        resetCatalogFilters();
-                        showToast('ক্যাটালগ ফিল্টার রিসেট হয়েছে', 'info');
-                        break;
-                    case 'select-package':
-                        openPackageCheckout(el.getAttribute('data-pkg-id') || '');
-                        break;
-                    case 'unavailable-package':
-                        showToast('এই প্যাকেজটি বর্তমানে Not Available! অর্ডার করা যাবে না।', 'error');
-                        break;
-                    case 'copy-channel':
-                        copyPaymentChannel(el.getAttribute('data-channel') || 'Nagad');
-                        break;
-                    case 'select-pay-method':
-                        selectCheckoutPayment(el.getAttribute('data-method') || 'Nagad');
-                        break;
-                    case 'copy-checkout-number':
-                        copySelectedCheckoutNumber();
-                        break;
-                    case 'trigger-spin':
-                        startTwentyFourHourSpin();
-                        break;
-                    case 'spin-claim-package':
-                        closeModal('spin-modal');
-                        scrollToCatalog();
-                        break;
-                    case 'reset-tracker':
-                        resetLiveTrackerSearch();
-                        break;
-                    case 'reset-order-modal':
-                        resetOrderModalSearch();
-                        break;
-                    case 'close-modal':
-                        closeModal(el.getAttribute('data-modal-id') || '');
-                        break;
-                    case 'lock-admin':
-                        lockAdminPanel();
-                        break;
-                    case 'admin-override':
-                        adminSetOperatingOverride(el.getAttribute('data-mode') || 'AUTO');
-                        break;
-                    case 'admin-save-partner-settings':
-                        adminSavePartnerSettings();
-                        break;
-                    case 'admin-reset-spin':
-                        adminResetSpinCooldown();
-                        break;
-                    case 'admin-reset-sales-counters':
-                        adminResetSalesAndOrderCounters();
-                        break;
-                    case 'admin-clear-orders':
-                        adminClearAllOrders();
-                        break;
-                    case 'admin-save-packages':
-                        adminSavePackageEdits();
-                        break;
-                    case 'admin-save-payments':
-                        adminSavePaymentNumbers();
-                        break;
-                    case 'admin-toggle-verify':
-                        adminToggleOrderUidVerify(el.getAttribute('data-order-id') || '');
-                        break;
-                    case 'admin-delete-order':
-                        adminRemoveOrder(el.getAttribute('data-order-id') || '');
-                        break;
-                    default:
-                        break;
+                    openOrderStatusModal();
+                    break;
                 }
-            } catch (err) {
-                showToast('অ্যাকশন চালাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।', 'error');
+                case 'open-ai-assistant':
+                    openAiAssistantModal('', 'order');
+                    break;
+                case 'ai-latest-order': {
+                    const inputEl = document.getElementById('sifx-ai-prompt-input');
+                    if (inputEl) inputEl.value = '';
+                    openAiAssistantModal('', 'order');
+                    break;
+                }
+                case 'ai-payment-info':
+                    openAiAssistantModal('', 'payment');
+                    break;
+                case 'ai-copy-order':
+                    copyOrderDetailsViaAi();
+                    break;
+                case 'open-partner-panel':
+                    openPartnerPanel();
+                    break;
+                case 'partner-logout':
+                    logoutPartnerPanel();
+                    break;
+                case 'partner-filter-tab':
+                    setPartnerFilterTab(el.getAttribute('data-tab') || 'ALL');
+                    break;
+                case 'open-admin-gate':
+                    openAdminGate();
+                    break;
+                case 'open-spin':
+                    openSpinModal();
+                    break;
+                case 'open-signup':
+                    openAuthModal('signup');
+                    break;
+                case 'open-login':
+                    openAuthModal('login');
+                    break;
+                case 'logout-player':
+                    logoutPlayer();
+                    break;
+                case 'switch-auth-tab':
+                    setAuthTab(el.getAttribute('data-auth-tab') || 'login');
+                    break;
+                case 'select-category':
+                    selectPackageOption(el.getAttribute('data-category') || 'ALL');
+                    break;
+                case 'reset-catalog':
+                    resetCatalogFilters();
+                    break;
+                case 'select-package':
+                    openPackageCheckout(el.getAttribute('data-pkg-id') || '');
+                    break;
+                case 'unavailable-package':
+                    showToast('এই প্যাকেজটি বর্তমানে Not Available! অর্ডার করা যাবে না।', 'error');
+                    break;
+                case 'copy-channel':
+                    copyPaymentChannel(el.getAttribute('data-channel') || 'Nagad');
+                    break;
+                case 'select-pay-method':
+                    selectCheckoutPayment(el.getAttribute('data-method') || 'Nagad');
+                    break;
+                case 'copy-checkout-number':
+                    copySelectedCheckoutNumber();
+                    break;
+                case 'trigger-spin':
+                    startTwentyFourHourSpin();
+                    break;
+                case 'spin-claim-package':
+                    closeModal('spin-modal');
+                    scrollToCatalog();
+                    break;
+                case 'reset-tracker':
+                    resetLiveTrackerSearch();
+                    break;
+                case 'reset-order-modal':
+                    resetOrderModalSearch();
+                    break;
+                case 'close-modal':
+                    closeModal(el.getAttribute('data-modal-id') || '');
+                    break;
+                case 'lock-admin':
+                    lockAdminPanel();
+                    break;
+                case 'admin-override':
+                    adminSetOperatingOverride(el.getAttribute('data-mode') || 'AUTO');
+                    break;
+                case 'admin-save-partner-settings':
+                    adminSavePartnerSettings();
+                    break;
+                case 'admin-reset-spin':
+                    adminResetSpinCooldown();
+                    break;
+                case 'admin-reset-sales-counters':
+                    adminResetSalesAndOrderCounters();
+                    break;
+                case 'admin-clear-orders':
+                    adminClearAllOrders();
+                    break;
+                case 'admin-save-packages':
+                    adminSavePackageEdits();
+                    break;
+                case 'admin-save-payments':
+                    adminSavePaymentNumbers();
+                    break;
+                case 'admin-toggle-verify':
+                    adminToggleOrderUidVerify(el.getAttribute('data-order-id') || '');
+                    break;
+                case 'admin-delete-order':
+                    adminRemoveOrder(el.getAttribute('data-order-id') || '');
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -4317,13 +3940,6 @@
 
             const partnerSearch = document.getElementById('partner-order-search');
             if (partnerSearch) partnerSearch.addEventListener('input', renderPartnerPanel);
-
-            const partnerStatusFilter = document.getElementById('partner-order-status-filter');
-            if (partnerStatusFilter) {
-                partnerStatusFilter.addEventListener('change', () => {
-                    partnerSetBucketFilter(partnerStatusFilter.value || 'ALL');
-                });
-            }
         }
 
         function initSifxStorefront() {
